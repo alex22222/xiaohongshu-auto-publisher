@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>健康系列目录</title>
+  <meta name="description" content="肿瘤知识与解读体检报告两个系列的目录。只列出已经发布的主题，以及已经写好、尚未发布的稿。">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --ink: #1c1915;
+      --muted: #5e574c;
+      --line: #ddd4c4;
+      --card: #fffdf8;
+      --tumor: #8d3b2f;
+      --tumor-soft: #f6e7e3;
+      --report: #1d5c56;
+      --report-soft: #e4f1ef;
+      --published: #1d5c56;
+      --prepared: #8a5a12;
+      --shadow: 0 18px 40px rgba(48, 36, 18, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(141, 59, 47, 0.08), transparent 32rem),
+        linear-gradient(180deg, #f7f3ea 0%, var(--paper) 40%, #efe8da 100%);
+      font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    header {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", Palatino, "Songti SC", "Noto Serif SC", serif;
+      font-size: clamp(40px, 6vw, 68px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .lede {
+      max-width: 40rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filters button {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.8);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #f7f3ea;
+      border-color: var(--ink);
+    }
+
+    .filters button:focus-visible,
+    .item:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .series {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      min-height: 280px;
+    }
+
+    .series[data-series="tumor-knowledge"] { box-shadow: inset 4px 0 0 var(--tumor), var(--shadow); }
+    .series[data-series="checkup-reports"] { box-shadow: inset 4px 0 0 var(--report), var(--shadow); }
+
+    .series-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 8px 0 0;
+      font-family: "Iowan Old Style", Palatino, "Songti SC", "Noto Serif SC", serif;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .series-tag,
+    .item-tag,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .series-tag,
+    .item-tag {
+      background: var(--ink);
+      color: #f7f3ea;
+    }
+
+    .series[data-series="tumor-knowledge"] .series-tag,
+    .item-tag[data-series="tumor-knowledge"] {
+      background: var(--tumor);
+    }
+
+    .series[data-series="checkup-reports"] .series-tag,
+    .item-tag[data-series="checkup-reports"] {
+      background: var(--report);
+    }
+
+    .counts {
+      display: flex;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .blurb,
+    .empty p,
+    footer {
+      color: var(--muted);
+    }
+
+    .blurb { margin: 0 0 18px; }
+
+    .items {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      background: #fff;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status-published {
+      background: var(--report-soft);
+      color: var(--published);
+    }
+
+    .status-prepared {
+      background: #f8efdc;
+      color: var(--prepared);
+    }
+
+    .item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .item p { margin: 0; }
+
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      background: rgba(243, 239, 230, 0.45);
+    }
+
+    .empty strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .empty p { margin: 0; }
+
+    footer {
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .wrap { padding-top: 28px; }
+      .board { grid-template-columns: 1fr; }
+      h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">两个系列</p>
+      <h1>健康系列目录</h1>
+      <p class="lede">只列出已经发到小红书的主题，以及已经写好、还没有发布的稿。条目都带有系列标记。没有条目的系列会留在页面上，并显示空状态。</p>
+      <div class="filters" role="group" aria-label="按状态筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部 <span data-count="all">0</span></button>
+        <button type="button" data-filter="published" aria-pressed="false">已发布 <span data-count="published">0</span></button>
+        <button type="button" data-filter="prepared" aria-pressed="false">仅备稿 <span data-count="prepared">0</span></button>
+      </div>
+    </header>
+    <div class="board" id="board"></div>
+    <footer>这个页面只做目录，不会发布笔记。目录更新于 2026年12月14日（亚洲/上海）。</footer>
+  </main>
+  <noscript>需要启用 JavaScript 才能显示两个系列的目录。</noscript>
+
+  <script type="application/json" id="catalog-data">
+    {
+      "series": [
+        {
+          "id": "tumor-knowledge",
+          "name": "肿瘤知识",
+          "blurb": "肿瘤相关的已发布主题，以及已经写好的稿。",
+          "items": []
+        },
+        {
+          "id": "checkup-reports",
+          "name": "解读体检报告",
+          "blurb": "体检报告解读的已发布主题，以及已经写好的稿。",
+          "items": []
+        }
+      ]
+    }
+  </script>
+  <script>
+    const STATUS = {
+      published: "已发布",
+      prepared: "仅备稿"
+    };
+
+    const EMPTY = {
+      all: "这个系列还没有已发布的主题，也没有已经写好的稿。",
+      published: "这个系列还没有已发布的主题。",
+      prepared: "这个系列还没有已经写好的稿。"
+    };
+
+    const data = JSON.parse(document.getElementById("catalog-data").textContent);
+    const board = document.getElementById("board");
+    let filter = "all";
+
+    function countStatus(status) {
+      return data.series.reduce((total, series) => {
+        return total + series.items.filter((item) => item.status === status).length;
+      }, 0);
+    }
+
+    function itemCount() {
+      return data.series.reduce((total, series) => total + series.items.length, 0);
+    }
+
+    function updateCounts() {
+      document.querySelector('[data-count="all"]').textContent = String(itemCount());
+      document.querySelector('[data-count="published"]').textContent = String(countStatus("published"));
+      document.querySelector('[data-count="prepared"]').textContent = String(countStatus("prepared"));
+    }
+
+    function visibleItems(series) {
+      if (filter === "all") return series.items;
+      return series.items.filter((item) => item.status === filter);
+    }
+
+    function renderItem(series, item) {
+      const article = document.createElement("article");
+      article.className = "item";
+
+      const meta = document.createElement("div");
+      meta.className = "item-meta";
+
+      const tag = document.createElement("span");
+      tag.className = "item-tag";
+      tag.dataset.series = series.id;
+      tag.textContent = "系列 · " + series.name;
+
+      const status = document.createElement("span");
+      status.className = "status status-" + (item.status === "published" ? "published" : "prepared");
+      status.textContent = STATUS[item.status] || "状态不明";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "未命名条目";
+
+      meta.append(tag, status);
+      article.append(meta, title);
+
+      if (item.summary) {
+        const summary = document.createElement("p");
+        summary.textContent = item.summary;
+        article.append(summary);
+      }
+      return article;
+    }
+
+    function renderSeries(series) {
+      const section = document.createElement("section");
+      section.className = "series";
+      section.dataset.series = series.id;
+
+      const head = document.createElement("div");
+      head.className = "series-head";
+
+      const titleWrap = document.createElement("div");
+      const tag = document.createElement("span");
+      tag.className = "series-tag";
+      tag.textContent = "系列";
+      const heading = document.createElement("h2");
+      heading.textContent = series.name;
+      titleWrap.append(tag, heading);
+
+      const published = series.items.filter((item) => item.status === "published").length;
+      const prepared = series.items.filter((item) => item.status === "prepared").length;
+      const counts = document.createElement("div");
+      counts.className = "counts";
+      counts.textContent = "已发布 " + published + " · 仅备稿 " + prepared;
+
+      head.append(titleWrap, counts);
+
+      const blurb = document.createElement("p");
+      blurb.className = "blurb";
+      blurb.textContent = series.blurb;
+
+      const items = document.createElement("div");
+      items.className = "items";
+      const shown = visibleItems(series);
+      if (shown.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        const strong = document.createElement("strong");
+        strong.textContent = "暂无条目";
+        const note = document.createElement("p");
+        note.textContent = EMPTY[filter];
+        empty.append(strong, note);
+        items.append(empty);
+      } else {
+        shown.forEach((item) => items.append(renderItem(series, item)));
+      }
+
+      section.append(head, blurb, items);
+      return section;
+    }
+
+    function render() {
+      board.replaceChildren();
+      data.series.forEach((series) => board.append(renderSeries(series)));
+      updateCounts();
+    }
+
+    document.querySelectorAll(".filters button").forEach((button) => {
+      button.addEventListener("click", () => {
+        filter = button.dataset.filter;
+        document.querySelectorAll(".filters button").forEach((other) => {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
