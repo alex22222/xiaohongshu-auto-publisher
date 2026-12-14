@@ -190,6 +190,13 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .item-number {
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
 
     .status-published {
@@ -252,7 +259,7 @@
       </div>
     </header>
     <div class="board" id="board"></div>
-    <footer>这个页面只做目录，不会发布笔记。目录更新于 2026年12月14日（亚洲/上海）。</footer>
+      <footer>这个页面只做目录，不会发布笔记。条目来自发布记录，更新于 2026年12月14日 22:06（亚洲/上海）。</footer>
   </main>
   <noscript>需要启用 JavaScript 才能显示两个系列的目录。</noscript>
 
@@ -263,13 +270,26 @@
           "id": "tumor-knowledge",
           "name": "肿瘤知识",
           "blurb": "肿瘤相关的已发布主题，以及已经写好的稿。",
-          "items": []
+          "items": [
+            {"number": "#35", "title": "体检甲胎蛋白高了，就是肝癌吗？", "status": "published"},
+            {"number": "#36", "title": "体检CA19-9高了，是胰腺癌吗？", "status": "published"},
+            {"number": "#40", "title": "微创治疗后的复查，该怎么准备？", "status": "published"}
+          ]
         },
         {
           "id": "checkup-reports",
           "name": "解读体检报告",
           "blurb": "体检报告解读的已发布主题，以及已经写好的稿。",
-          "items": []
+          "items": [
+            {"number": "#28", "title": "体检GGT高了，就是喝酒了吗？", "status": "published"},
+            {"number": "#29", "title": "体检ALP高了，是肝还是骨头？", "status": "published"},
+            {"number": "#30", "title": "B超写了胆管扩张，要紧吗？", "status": "published"},
+            {"number": "#31", "title": "B超写了肝回声增粗，是什么意思？", "status": "prepared"},
+            {"number": "#32", "title": "化验单上的胆红素，到底是什么？", "status": "prepared"},
+            {"number": "#33", "title": "B超写了脂肪肝，分轻中重是怎么回事？", "status": "published"},
+            {"number": "#34", "title": "B超写了胆汁淤积，是什么意思？", "status": "published"},
+            {"number": "#37", "title": "总胆汁酸", "status": "prepared"}
+          ]
         }
       ]
     }
@@ -323,6 +343,14 @@
       tag.dataset.series = series.id;
       tag.textContent = "系列 · " + series.name;
 
+      meta.append(tag);
+      if (item.number) {
+        const number = document.createElement("span");
+        number.className = "item-number";
+        number.textContent = item.number;
+        meta.append(number);
+      }
+
       const status = document.createElement("span");
       status.className = "status status-" + (item.status === "published" ? "published" : "prepared");
       status.textContent = STATUS[item.status] || "状态不明";
@@ -330,7 +358,7 @@
       const title = document.createElement("h3");
       title.textContent = item.title || "未命名条目";
 
-      meta.append(tag, status);
+      meta.append(status);
       article.append(meta, title);
 
       if (item.summary) {
